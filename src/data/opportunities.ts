@@ -10,8 +10,10 @@ const baseEligibility: Eligibility = {
   other: [],
 };
 
-type Seed = Partial<Opportunity> &
-  Pick<Opportunity, "id" | "title" | "slug" | "category" | "country" | "organization" | "fundingType" | "summary" | "description" | "officialUrl" | "applyUrl">;
+type Seed = Omit<Partial<Opportunity>, "eligibility"> &
+  Pick<Opportunity, "id" | "title" | "slug" | "category" | "country" | "organization" | "fundingType" | "summary" | "description" | "officialUrl" | "applyUrl"> & {
+    eligibility?: Partial<Eligibility>;
+  };
 
 function mk(o: Seed): Opportunity {
   return {
