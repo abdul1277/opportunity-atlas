@@ -6,7 +6,6 @@ export function slugify(s: string): string {
 
 export function toRow(o: Opportunity) {
   return {
-    id: o.id,
     title: o.title,
     slug: o.slug,
     category: o.category,

@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { randomUUID } from "node:crypto";
 import { requireAdmin, setSession, clearSession } from "@/lib/adminAuth";
 import { requireAdminDb } from "@/lib/supabaseAdmin";
 import { opportunities as seed } from "@/data/opportunities";
@@ -47,7 +46,7 @@ export async function importCatalog() {
   await requireAdmin();
   const db = requireAdminDb();
   const { error } = await db.from("opportunities").upsert(seed.map(toRow), { onConflict: "slug" });
-  if (error) throw new Error(error.message);
+  if (error) redirect(`/admin?importError=${encodeURIComponent(error.message)}`);
   refresh();
   redirect("/admin");
 }
@@ -57,14 +56,11 @@ export async function saveOpportunity(fd: FormData) {
   const db = requireAdminDb();
 
   const title = str(fd, "title");
-  if (!title) redirect("/admin?error=title");
+  if (!title) redirect("/admin?error=Title+is+required");
   const slug = slugify(str(fd, "slug") || title);
 
-  const existing = await db.from("opportunities").select("id").eq("slug", slug).maybeSingle();
-  const id = existing.data?.id ?? randomUUID();
-
   const item: Opportunity = {
-    id,
+    id: "",
     title,
     slug,
     category: str(fd, "category") || "Scholarship",
@@ -81,7 +77,7 @@ export async function saveOpportunity(fd: FormData) {
     eligibility: {
       nationality: str(fd, "nationality") || "Open to all nationalities",
       age: str(fd, "age") || "No age limit stated",
-      education: commas(str(fd, "education")) .length ? commas(str(fd, "education")) : ["Any"],
+      education: commas(str(fd, "education")).length ? commas(str(fd, "education")) : ["Any"],
       field: str(fd, "field") || "Any field",
       experience: str(fd, "experience") || "Not required",
       language: str(fd, "language") || "English",
@@ -104,7 +100,7 @@ export async function saveOpportunity(fd: FormData) {
   };
 
   const { error } = await db.from("opportunities").upsert(toRow(item), { onConflict: "slug" });
-  if (error) throw new Error(error.message);
+  if (error) redirect(`/admin?error=${encodeURIComponent(error.message)}`);
   refresh(slug);
   redirect("/admin");
 }
@@ -114,7 +110,7 @@ export async function deleteOpportunity(fd: FormData) {
   const db = requireAdminDb();
   const slug = str(fd, "slug");
   const { error } = await db.from("opportunities").delete().eq("slug", slug);
-  if (error) throw new Error(error.message);
+  if (error) redirect(`/admin?error=${encodeURIComponent(error.message)}`);
   refresh(slug);
   redirect("/admin");
 }

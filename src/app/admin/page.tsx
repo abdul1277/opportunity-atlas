@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/adminAuth";
 import { requireAdminDb } from "@/lib/supabaseAdmin";
@@ -8,8 +7,12 @@ import { statusLabels, statusClasses } from "@/lib/labels";
 import { importCatalog, deleteOpportunity, logout } from "./actions";
 import { Opportunity } from "@/lib/types";
 
-export default async function Admin() {
+export const dynamic = "force-dynamic";
+
+export default async function Admin({ searchParams }: { searchParams: Promise<{ error?: string; importError?: string }> }) {
   await requireAdmin();
+  const sp = await searchParams;
+  const problem = sp.importError || sp.error;
   const db = requireAdminDb();
   const { data, error } = await db.from("opportunities").select("*").order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
@@ -17,6 +20,11 @@ export default async function Admin() {
 
   return (
     <div className="space-y-6">
+      {problem && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-semibold text-danger">
+          {problem}
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Opportunities dashboard</h1>
@@ -36,7 +44,7 @@ export default async function Admin() {
       {rows.length === 0 && (
         <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
           <p className="font-bold text-ink">Database is empty</p>
-          <p className="mt-2 text-sm text-muted">Click <strong>Import built-in catalog</strong> to load the {seed.length} starter programs into the database, then edit or delete them freely. Until then the public site shows the built-in catalog.</p>
+          <p className="mt-2 text-sm text-muted">Click <strong>Import built-in catalog</strong> to load the {seed.length} starter programs into the database, then edit or delete them freely.</p>
         </div>
       )}
 
