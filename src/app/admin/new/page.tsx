@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { requireAdmin } from "@/lib/adminAuth";
 import OpportunityForm from "@/components/OpportunityForm";
 
