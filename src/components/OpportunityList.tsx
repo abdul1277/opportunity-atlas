@@ -13,6 +13,7 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
 
   const countries = useMemo(() => Array.from(new Set(items.map((i) => i.country))).sort(), [items]);
   const fundings = useMemo(() => Array.from(new Set(items.map((i) => i.fundingType))), [items]);
+  const modes = useMemo(() => Array.from(new Set(items.map((i) => i.mode).filter(Boolean))).sort(), [items]);
 
   const results = useMemo(() => {
     const q = f.q.toLowerCase().trim();
@@ -37,6 +38,7 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
 
   const chips = (Object.keys(f) as (keyof Filters)[]).filter((k) => k !== "sort" && f[k] && f[k] !== "All" && !(k === "q" && f.q === ""));
   const field = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100";
+  const reset = () => setF({ q: "", category: "All", funding: "All", country: "All", level: "All", mode: "All", status: "All", sort: "featured" });
 
   return (
     <div>
@@ -59,12 +61,17 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
             <option value="All">All levels</option>
             {LEVELS.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
+          <select value={f.mode} onChange={(e) => set("mode", e.target.value)} aria-label="Study or work mode" className={field}>
+            <option value="All">All modes</option>
+            {modes.map((m) => <option key={m} value={m}>{m.charAt(0).toUpperCase() + m.slice(1)}</option>)}
+          </select>
           <select value={f.status} onChange={(e) => set("status", e.target.value)} aria-label="Status" className={field}>
             <option value="All">Any status</option>
             <option value="open">Open</option>
             <option value="closing_soon">Closing soon</option>
             <option value="upcoming">Upcoming</option>
             <option value="rolling">Rolling</option>
+            <option value="closed">Closed</option>
           </select>
           <select value={f.sort} onChange={(e) => set("sort", e.target.value)} aria-label="Sort" className={field}>
             <option value="featured">Sort: Featured</option>
@@ -80,7 +87,7 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
               {k === "q" ? `"${f.q}"` : f[k]} ✕
             </button>
           ))}
-          {chips.length > 0 && <button onClick={() => setF({ q: "", category: "All", funding: "All", country: "All", level: "All", mode: "All", status: "All", sort: "featured" })} className="text-xs font-bold text-danger hover:underline">Clear all</button>}
+          {chips.length > 0 && <button onClick={reset} className="text-xs font-bold text-danger hover:underline">Clear all</button>}
         </div>
       </div>
 
@@ -92,7 +99,7 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
         <div className="rounded-2xl border border-dashed border-line bg-surface p-14 text-center">
           <p className="text-lg font-bold text-ink">No opportunities match these filters</p>
           <p className="mt-2 text-sm text-muted">Try removing a filter or searching a different keyword.</p>
-          <button onClick={() => setF({ q: "", category: "All", funding: "All", country: "All", level: "All", mode: "All", status: "All", sort: "featured" })} className="mt-5 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-deep">Reset filters</button>
+          <button onClick={reset} className="mt-5 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-deep">Reset filters</button>
         </div>
       )}
     </div>
