@@ -45,11 +45,11 @@ function extractDates(html: string): CandidateDates {
     deadlineAt: new Set<string>(),
     ambiguous: new Set<string>(),
   };
-  const scripts = html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi);
+  const scripts = html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
   for (const match of scripts) {
     try { collectStructuredDates(JSON.parse(match[1]), found); } catch { /* Ignore malformed JSON-LD. */ }
   }
-  const metas = html.matchAll(/<meta\\b[^>]*(?:name|property)=["']([^"']+)["'][^>]*content=["']([^"']+)["'][^>]*>/gi);
+  const metas = html.matchAll(/<meta\b[^>]*(?:name|property)=["']([^"']+)["'][^>]*content=["']([^"']+)["'][^>]*>/gi);
   for (const match of metas) {
     const key = match[1].toLowerCase().replace(/[_-]/g, "");
     const target = key.includes("applicationstartdate") ? "opensAt" :
