@@ -3,9 +3,25 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://opportunity-atlas-hub.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "OpportunityAtlas — Global Scholarships, Internships, Fellowships & Visas", template: "%s | OpportunityAtlas" },
   description: "Discover scholarships, internships, fellowships, visas, summits, conferences, youth, exchange and travel programs worldwide with eligibility, funding, deadlines and step-by-step application guidance.",
+  applicationName: "OpportunityAtlas",
+  openGraph: {
+    type: "website",
+    siteName: "OpportunityAtlas",
+    title: "OpportunityAtlas — Find Global Opportunities",
+    description: "Explore global scholarships, internships, fellowships, exchanges and youth programmes with clear application guidance.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OpportunityAtlas — Find Global Opportunities",
+    description: "Explore global scholarships, internships, fellowships, exchanges and youth programmes with clear application guidance.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -17,8 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="panel-mesh grain relative">
           <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 text-sm text-blue-100 md:grid-cols-4">
             <div className="md:col-span-2">
-              <p className="text-xl font-extrabold text-white">Opportunity<span className="text-teal-300">Atlas</span></p>
-              <p className="mt-3 max-w-md leading-relaxed">Every opportunity is published with eligibility, funding, documents, deadlines and a step-by-step application path. Dates are indicative — always confirm on the official website before applying.</p>
+              <Link href="/" className="text-xl font-extrabold text-white">Opportunity<span className="text-teal-300">Atlas</span></Link>
+              <p className="mt-3 max-w-md leading-relaxed">An independent directory of global education, career and youth opportunities. Details and dates can change — always confirm eligibility, costs and deadlines with the official organiser before applying.</p>
             </div>
             <div>
               <p className="mb-3 font-bold text-white">Explore</p>
@@ -27,18 +43,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/opportunities?funding=fully_funded" className="hover:text-white">Fully funded</Link></li>
                 <li><Link href="/opportunities?status=closing_soon" className="hover:text-white">Closing soon</Link></li>
                 <li><Link href="/upcoming" className="hover:text-white">Upcoming</Link></li>
+                <li><Link href="/countries" className="hover:text-white">Browse by country</Link></li>
               </ul>
             </div>
             <div>
-              <p className="mb-3 font-bold text-white">Resources</p>
+              <p className="mb-3 font-bold text-white">About & Policies</p>
               <ul className="space-y-2">
-                <li><Link href="/countries" className="hover:text-white">Browse by country</Link></li>
+                <li><Link href="/about" className="hover:text-white">About us</Link></li>
                 <li><Link href="/guides" className="hover:text-white">Application guides</Link></li>
-                <li><Link href="/opportunities?category=Visa" className="hover:text-white">Visa routes</Link></li>
+                <li><Link href="/editorial-policy" className="hover:text-white">Editorial policy</Link></li>
+                <li><Link href="/privacy-policy" className="hover:text-white">Privacy policy</Link></li>
+                <li><Link href="/terms" className="hover:text-white">Terms of use</Link></li>
+                <li><Link href="/contact" className="hover:text-white">Contact & corrections</Link></li>
               </ul>
             </div>
           </div>
-          <div className="relative z-10 border-t border-white/10 py-5 text-center text-xs text-blue-200">© {new Date().getFullYear()} OpportunityAtlas. Information for guidance only.</div>
+          <div className="relative z-10 border-t border-white/10 px-4 py-5 text-center text-xs text-blue-200">© {new Date().getFullYear()} OpportunityAtlas. Independent information directory; not an official programme provider.</div>
         </footer>
       </body>
     </html>
