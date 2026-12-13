@@ -24,7 +24,13 @@ export async function setSession(): Promise<void> {
   const t = token();
   if (!t) throw new Error("ADMIN_PASSWORD is not set in environment variables.");
   const c = await cookies();
-  c.set(NAME, t, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
+  c.set(NAME, t, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 8,
+  });
 }
 
 export async function clearSession(): Promise<void> {
