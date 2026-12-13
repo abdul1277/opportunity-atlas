@@ -43,7 +43,7 @@ export default function OpportunityList({ items, initial }: { items: Opportunity
   return (
     <div>
       <div className="sticky top-16 z-30 -mx-4 mb-6 border-b border-line bg-paper/95 px-4 py-4 backdrop-blur">
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-9">
           <input value={f.q} onChange={(e) => set("q", e.target.value)} placeholder="Search programs..." aria-label="Search" className={`${field} xl:col-span-2`} />
           <select value={f.category} onChange={(e) => set("category", e.target.value)} aria-label="Category" className={field}>
             <option value="All">All categories</option>
