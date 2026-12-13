@@ -22,7 +22,7 @@ export default async function Home() {
         <div className="blob drift right-[-4rem] bottom-[-5rem] h-80 w-80 bg-amber-400/30" style={{ animationDelay: "2.5s" }} />
         <div className="relative z-10 mx-auto max-w-3xl">
           <p className="rise mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest">
-            <span className="h-2 w-2 rounded-full bg-emerald-300" />{all.length} live opportunities
+            <span className="h-2 w-2 rounded-full bg-emerald-300" />{all.length} listed opportunities
           </p>
           <h1 className="rise text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl" style={{ animationDelay: "120ms" }}>
             Find Global Opportunities<br /><span className="bg-gradient-to-r from-amber-200 via-white to-teal-200 bg-clip-text text-transparent sheen">with Clear Guidance</span>
@@ -47,10 +47,7 @@ export default async function Home() {
 
       <Reveal>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-3xl font-bold">Browse by Category</h2>
-            <p className="mt-2 text-muted">Twelve opportunity types, all in one place.</p>
-          </div>
+          <div><h2 className="text-3xl font-bold">Browse by Category</h2><p className="mt-2 text-muted">Explore twelve opportunity types in one place.</p></div>
           <Link href="/opportunities" className="font-semibold text-brand hover:underline">View all →</Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -59,8 +56,7 @@ export default async function Home() {
             return (
               <Link key={c} href={`/opportunities?category=${encodeURIComponent(c)}`} className="group rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                 <span className="card-accent mb-3 block w-10 transition-all group-hover:w-16" style={{ background: categoryAccent[c] }} />
-                <p className="font-bold text-ink">{c}</p>
-                <p className="mt-1 text-xs text-muted">{categoryBlurb[c]}</p>
+                <p className="font-bold text-ink">{c}</p><p className="mt-1 text-xs text-muted">{categoryBlurb[c]}</p>
                 <p className="mt-3 text-sm font-bold" style={{ color: categoryAccent[c] }}>{count} program{count === 1 ? "" : "s"}</p>
               </Link>
             );
@@ -70,7 +66,7 @@ export default async function Home() {
 
       <Reveal>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div><h2 className="text-3xl font-bold">Featured Opportunities</h2><p className="mt-2 text-muted">High-value programs open to international applicants.</p></div>
+          <div><h2 className="text-3xl font-bold">Featured Opportunities</h2><p className="mt-2 text-muted">Explore selected programmes and always confirm details with the official organiser.</p></div>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{featured.map((o) => <OpportunityCard key={o.slug} item={o} />)}</div>
       </Reveal>
@@ -79,16 +75,14 @@ export default async function Home() {
         <Reveal>
           <div className="rounded-3xl border border-amber-200 bg-amber-50/70 p-6 md:p-8">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div><h2 className="text-2xl font-bold text-warning">Closing Soon</h2><p className="mt-1 text-sm text-muted">These deadlines are within three weeks.</p></div>
+              <div><h2 className="text-2xl font-bold text-warning">Closing Soon</h2><p className="mt-1 text-sm text-muted">Listings with deadlines approaching in the next three weeks.</p></div>
               <Link href="/opportunities?status=closing_soon" className="rounded-lg border border-amber-300 px-4 py-2 text-sm font-bold text-warning hover:bg-amber-100">See all</Link>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {closing.map((o) => (
                 <Link key={o.slug} href={`/opportunities/${o.slug}`} className="rounded-2xl border border-amber-200 bg-surface p-5 transition hover:-translate-y-1 hover:shadow-lg">
-                  <p className="text-xs font-bold uppercase tracking-wide text-warning">{o.category}</p>
-                  <p className="mt-2 font-bold text-ink">{o.title}</p>
-                  <p className="mt-1 text-sm text-muted">{formatDate(o.deadlineAt)}</p>
-                  <div className="mt-3"><Countdown item={o} /></div>
+                  <p className="text-xs font-bold uppercase tracking-wide text-warning">{o.category}</p><p className="mt-2 font-bold text-ink">{o.title}</p>
+                  <p className="mt-1 text-sm text-muted">{formatDate(o.deadlineAt)}</p><div className="mt-3"><Countdown item={o} /></div>
                 </Link>
               ))}
             </div>
@@ -105,10 +99,8 @@ export default async function Home() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {upcoming.map((o) => (
               <Link key={o.slug} href={`/opportunities/${o.slug}`} className="rounded-2xl border border-indigo-200 bg-surface p-5 transition hover:-translate-y-1 hover:shadow-lg">
-                <p className="text-xs font-bold uppercase tracking-wide text-brand-deep">Opens {formatDate(o.opensAt)}</p>
-                <p className="mt-2 font-bold text-ink">{o.title}</p>
-                <p className="mt-1 text-sm text-muted">{o.country}</p>
-                <div className="mt-3"><Countdown item={o} /></div>
+                <p className="text-xs font-bold uppercase tracking-wide text-brand-deep">Opens {formatDate(o.opensAt)}</p><p className="mt-2 font-bold text-ink">{o.title}</p>
+                <p className="mt-1 text-sm text-muted">{o.country}</p><div className="mt-3"><Countdown item={o} /></div>
               </Link>
             ))}
           </div>
@@ -119,14 +111,13 @@ export default async function Home() {
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="panel-mesh grain relative overflow-hidden rounded-3xl p-8 text-white lg:col-span-2">
             <div className="relative z-10">
-              <h2 className="text-2xl font-bold">Get New Opportunities Weekly</h2>
-              <p className="mb-6 mt-2 text-blue-100">One email with new programs, closing deadlines and application tips.</p>
+              <h2 className="text-2xl font-bold">Prepare for New Opportunities</h2>
+              <p className="mb-6 mt-2 text-blue-100">Email alerts are not active yet. Browse current listings and check upcoming application windows here.</p>
               <NewsletterForm />
             </div>
           </div>
           <div className="rounded-3xl border border-line bg-surface p-8">
-            <h2 className="text-2xl font-bold">Application Guides</h2>
-            <p className="mt-2 text-sm text-muted">Learn the process before you apply.</p>
+            <h2 className="text-2xl font-bold">Application Guides</h2><p className="mt-2 text-sm text-muted">Learn the process before you apply.</p>
             <ul className="mt-5 space-y-3 text-sm font-semibold">
               <li><Link href="/guides" className="text-brand hover:underline">How to apply for scholarships →</Link></li>
               <li><Link href="/guides" className="text-brand hover:underline">Student visa document checklist →</Link></li>

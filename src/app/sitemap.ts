@@ -1,21 +1,30 @@
 import type { MetadataRoute } from "next";
 import { getOpportunities } from "@/lib/db";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://opportunity-atlas-hub.vercel.app").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = await getOpportunities();
   const now = new Date();
-  const entries: MetadataRoute.Sitemap = [];
+  const staticPages = [
+    ["", 1],
+    ["/opportunities", 0.9],
+    ["/countries", 0.75],
+    ["/upcoming", 0.75],
+    ["/guides", 0.75],
+    ["/about", 0.5],
+    ["/contact", 0.4],
+    ["/editorial-policy", 0.4],
+    ["/privacy-policy", 0.3],
+    ["/terms", 0.3],
+  ] as const;
 
-  for (const p of ["", "/opportunities", "/countries", "/upcoming", "/guides"]) {
-    entries.push({
-      url: `${BASE}${p}`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: p === "" ? 1 : 0.8,
-    });
-  }
+  const entries: MetadataRoute.Sitemap = staticPages.map(([path, priority]) => ({
+    url: `${BASE}${path}`,
+    lastModified: now,
+    changeFrequency: path === "" || path === "/opportunities" ? "daily" : "monthly",
+    priority,
+  }));
 
   for (const o of all) {
     entries.push({
