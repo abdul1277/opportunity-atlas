@@ -4,10 +4,11 @@ const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://opportunity-atlas-hub
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: "*", disallow: ["/admin", "/api"] },
-    ],
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/api"],
+    },
     sitemap: `${BASE}/sitemap.xml`,
   };
 }
