@@ -7,6 +7,7 @@ import { requireAdminDb } from "@/lib/supabaseAdmin";
 import { opportunities as seed } from "@/data/opportunities";
 import { toRow, slugify, lines, commas } from "@/lib/mapping";
 import { Opportunity } from "@/lib/types";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 function str(fd: FormData, k: string): string {
   return String(fd.get(k) ?? "").trim();
@@ -31,8 +32,11 @@ function refresh(slug?: string) {
 
 export async function login(fd: FormData) {
   const pass = str(fd, "password");
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected || pass !== expected) redirect("/admin/login?error=1");
+  const expected = process.env.ADMIN_PASSWORD ?? "";
+  const suppliedHash = createHash("sha256").update(pass).digest();
+  const expectedHash = createHash("sha256").update(expected).digest();
+  const valid = Boolean(expected) && timingSafeEqual(suppliedHash, expectedHash);
+  if (!valid) redirect("/admin/login?error=1");
   await setSession();
   redirect("/admin");
 }
@@ -58,6 +62,11 @@ export async function saveOpportunity(fd: FormData) {
   const title = str(fd, "title");
   if (!title) redirect("/admin?error=Title+is+required");
   const slug = slugify(str(fd, "slug") || title);
+  const officialUrl = str(fd, "officialUrl");
+  const applyUrl = str(fd, "applyUrl") || officialUrl;
+  if (!/^https:\/\//i.test(officialUrl) || !/^https:\/\//i.test(applyUrl)) {
+    redirect("/admin?error=Official+and+application+links+must+use+HTTPS");
+  }
 
   const item: Opportunity = {
     id: "",
@@ -86,8 +95,8 @@ export async function saveOpportunity(fd: FormData) {
     documents: lines(str(fd, "documents")),
     steps: lines(str(fd, "steps")),
     tips: lines(str(fd, "tips")),
-    officialUrl: str(fd, "officialUrl"),
-    applyUrl: str(fd, "applyUrl") || str(fd, "officialUrl"),
+    officialUrl,
+    applyUrl,
     opensAt: iso(fd, "opensAt"),
     deadlineAt: iso(fd, "deadlineAt"),
     timezone: "UTC",
@@ -95,7 +104,8 @@ export async function saveOpportunity(fd: FormData) {
     duration: str(fd, "duration") || "Varies",
     mode: (str(fd, "mode") || "onsite") as Opportunity["mode"],
     featured: fd.get("featured") === "on",
-    verifiedAt: new Date().toISOString().slice(0, 10),
+    // Do not mark a listing verified merely because it was saved.
+    verifiedAt: "",
     tags: commas(str(fd, "tags")),
   };
 
