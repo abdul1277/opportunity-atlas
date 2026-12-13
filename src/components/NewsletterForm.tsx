@@ -1,28 +1,11 @@
-"use client";
-import { useState } from "react";
+import Link from "next/link";
 
 export default function NewsletterForm() {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "error" | "success">("idle");
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setState("error"); return; }
-    try { localStorage.setItem("oa-subscriber", email.trim()); } catch {}
-    setState("success");
-  }
-  if (state === "success") {
-    return (
-      <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4">
-        <span className="text-sm font-bold text-success">You are subscribed as {email}.</span>
-        <button onClick={() => { setState("idle"); setEmail(""); }} className="text-sm font-semibold text-brand hover:underline">Use another email</button>
-      </div>
-    );
-  }
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
-      <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setState("idle"); }} placeholder="you@example.com" aria-label="Email address" className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-blue-100" />
-      <button type="submit" className="rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-deep">Subscribe</button>
-      {state === "error" && <p role="alert" className="text-sm font-semibold text-danger sm:self-center">Enter a valid email address.</p>}
-    </form>
+    <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-4">
+      <p className="text-sm font-semibold text-white">Email subscriptions are not available yet.</p>
+      <p className="mt-1 text-sm text-blue-100">Explore the latest listings and upcoming application windows directly on OpportunityAtlas.</p>
+      <Link href="/opportunities" className="mt-3 inline-flex rounded-lg bg-white px-4 py-2 text-sm font-bold text-brand transition hover:bg-blue-50">Browse opportunities</Link>
+    </div>
   );
 }
