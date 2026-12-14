@@ -55,6 +55,25 @@ export async function importCatalog() {
   redirect("/admin");
 }
 
+export async function importNewOpportunities() {
+  await requireAdmin();
+  const db = requireAdminDb();
+  const newSlugs = [
+    "epfl-master-excellence-fellowship-2027",
+    "eth-zurich-student-summer-research-fellowship-2027",
+    "uk-skilled-worker-visa-employer-sponsored-route",
+    "uk-visa-sponsorship-jobs-live-vacancies",
+    "japan-youth-summit-2027-fully-funded-selection",
+  ];
+  const additions = seed.filter((item) => newSlugs.includes(item.slug));
+  const { error } = await db
+    .from("opportunities")
+    .upsert(additions.map(toRow), { onConflict: "slug", ignoreDuplicates: true });
+  if (error) redirect(`/admin?importError=${encodeURIComponent(error.message)}`);
+  refresh();
+  redirect(`/admin?imported=${additions.length}`);
+}
+
 export async function saveOpportunity(fd: FormData) {
   await requireAdmin();
   const db = requireAdminDb();
