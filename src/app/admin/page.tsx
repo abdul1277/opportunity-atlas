@@ -4,15 +4,16 @@ import { requireAdminDb } from "@/lib/supabaseAdmin";
 import { opportunities as seed } from "@/data/opportunities";
 import { getStatus, formatDate } from "@/lib/status";
 import { statusLabels, statusClasses } from "@/lib/labels";
-import { importCatalog, deleteOpportunity, logout } from "./actions";
+import { importCatalog, importNewOpportunities, deleteOpportunity, logout } from "./actions";
 import { Opportunity } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ error?: string; importError?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ error?: string; importError?: string; imported?: string }> }) {
   await requireAdmin();
   const sp = await searchParams;
   const problem = sp.importError || sp.error;
+  const imported = sp.imported;
   const db = requireAdminDb();
   const { data, error } = await db.from("opportunities").select("*").order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
@@ -20,6 +21,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
 
   return (
     <div className="space-y-6">
+      {imported && (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-semibold text-success">
+          {imported} new opportunity listings have been added. Existing listings were left unchanged.
+        </div>
+      )}
       {problem && (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-semibold text-danger">
           {problem}
@@ -32,6 +38,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/new" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-deep">+ New opportunity</Link>
+          <form action={importNewOpportunities}>
+            <button className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand">Import 5 new listings</button>
+          </form>
           <form action={importCatalog}>
             <button className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink hover:border-teal hover:text-teal">Import built-in catalog</button>
           </form>
