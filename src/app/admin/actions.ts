@@ -59,11 +59,16 @@ export async function importNewOpportunities() {
   await requireAdmin();
   const db = requireAdminDb();
   const newSlugs = [
-    "epfl-master-excellence-fellowship-2027",
-    "eth-zurich-student-summer-research-fellowship-2027",
-    "uk-skilled-worker-visa-employer-sponsored-route",
-    "uk-visa-sponsorship-jobs-live-vacancies",
-    "japan-youth-summit-2027-fully-funded-selection",
+    "ista-fully-funded-phd-program-2027",
+    "joint-japan-world-bank-graduate-scholarship-2027-window-1",
+    "erasmus-mundus-m3ep-joint-master-scholarship-2027",
+    "mozilla-foundation-fellowship-2027-2028",
+    "university-tokyo-utrip-summer-research-internship-2027",
+    "oist-research-internship-fall-2027",
+    "bio-global-south-conference-travel-grant-2027",
+    "itu-secretary-generals-youth-advisory-board-2027",
+    "global-youth-climate-summit-2027-hong-kong-online",
+    "global-youth-impact-summit-paris-2027",
   ];
   const additions = seed.filter((item) => newSlugs.includes(item.slug));
   const { error } = await db

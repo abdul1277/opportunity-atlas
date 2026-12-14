@@ -39,7 +39,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/new" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-deep">+ New opportunity</Link>
           <form action={importNewOpportunities}>
-            <button className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand">Import 5 new listings</button>
+            <button className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand">Import 10 new listings</button>
           </form>
           <form action={importCatalog}>
             <button className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-ink hover:border-teal hover:text-teal">Import built-in catalog</button>
