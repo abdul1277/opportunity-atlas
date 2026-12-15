@@ -148,3 +148,31 @@ export async function deleteOpportunity(fd: FormData) {
   refresh(slug);
   redirect("/admin");
 }
+export async function importFifteenNewOpportunities() {
+  await requireAdmin();
+  const db = requireAdminDb();
+  const newSlugs = [
+    "mopga-2027-visiting-fellowship-france",
+    "unesco-china-great-wall-fellowships-2027-2028",
+    "unccd-land-heroes-2027-third-cohort",
+    "branco-weiss-fellowship-society-in-science-2027",
+    "jacobs-cifar-research-fellowship-2028-2030",
+    "14th-heidelberg-laureate-forum-young-researchers-2027",
+    "world-press-institute-fellowship-2027",
+    "cern-summer-student-programme-2027",
+    "cern-openlab-summer-student-programme-2027",
+    "cern-short-term-internship-2027-information-technologies",
+    "cern-short-term-internship-2027-administration",
+    "erasmus-mundus-euroculture-joint-master-scholarship-2027-2029",
+    "erasmus-mundus-gem-joint-master-scholarship-2027-2029",
+    "university-helsinki-masters-scholarships-2027",
+    "unesco-equatorial-guinea-young-women-scientists-fellowship-2027",
+  ];
+  const additions = seed.filter((item) => newSlugs.includes(item.slug));
+  const { error } = await db
+    .from("opportunities")
+    .upsert(additions.map(toRow), { onConflict: "slug", ignoreDuplicates: true });
+  if (error) redirect(`/admin?importError=${encodeURIComponent(error.message)}`);
+  refresh();
+  redirect(`/admin?imported=${additions.length}`);
+}
