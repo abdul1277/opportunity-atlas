@@ -28,7 +28,7 @@ export default function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all ${scrolled ? "border-white/10 bg-brand-deep/95 shadow-lg backdrop-blur" : "border-transparent bg-brand-deep"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
         <Link href="/" className="shrink-0 text-lg font-extrabold tracking-tight text-white sm:text-xl">
-          Opportunity<span className="text-teal-300">Atlas</span>
+          Multi<span className="text-teal-300">Opportunities</span>
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
