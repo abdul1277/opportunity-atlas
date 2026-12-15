@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How OpportunityAtlas handles information when you use this website.",
+  description: "How MultiOpportunities handles information when you use this website.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
       <p className="text-sm font-bold uppercase tracking-widest text-brand">Legal</p>
       <h1 className="text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
       <p className="text-sm text-muted">Last updated: 13 December 2026</p>
-      <p className="leading-relaxed text-muted">This policy explains the information practices for OpportunityAtlas. We aim to collect only what is needed to operate and protect the website.</p>
+      <p className="leading-relaxed text-muted">This policy explains the information practices for MultiOpportunities. We aim to collect only what is needed to operate and protect the website.</p>
       <section className="space-y-2"><h2 className="text-xl font-bold">Information you provide</h2><p className="leading-relaxed text-muted">The public website does not currently provide visitor accounts or an active newsletter subscription service. Do not submit passwords, identity documents, financial details or other sensitive personal information through public pages.</p></section>
       <section className="space-y-2"><h2 className="text-xl font-bold">Technical information</h2><p className="leading-relaxed text-muted">Our hosting and security providers may process standard technical request information, such as IP address, browser details, requested URLs and timestamps, to deliver, maintain and protect the service. Their handling is also governed by their own privacy policies.</p></section>
       <section className="space-y-2"><h2 className="text-xl font-bold">Administrator access</h2><p className="leading-relaxed text-muted">The private administration area uses a necessary, HTTP-only session cookie after an administrator signs in. It is used to protect administrative functions and is not a public visitor account.</p></section>
