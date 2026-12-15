@@ -3,23 +3,23 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://opportunity-atlas-hub.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multiopportunities.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "OpportunityAtlas — Global Scholarships, Internships, Fellowships & Visas", template: "%s | OpportunityAtlas" },
+  title: { default: "MultiOpportunities — Global Scholarships, Internships, Fellowships & Visas", template: "%s | MultiOpportunities" },
   description: "Discover scholarships, internships, fellowships, visas, summits, conferences, youth, exchange and travel programs worldwide with eligibility, funding, deadlines and step-by-step application guidance.",
-  applicationName: "OpportunityAtlas",
+  applicationName: "MultiOpportunities",
   openGraph: {
     type: "website",
-    siteName: "OpportunityAtlas",
-    title: "OpportunityAtlas — Find Global Opportunities",
+    siteName: "MultiOpportunities",
+    title: "MultiOpportunities — Find Global Opportunities",
     description: "Explore global scholarships, internships, fellowships, exchanges and youth programmes with clear application guidance.",
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "OpportunityAtlas — Find Global Opportunities",
+    title: "MultiOpportunities — Find Global Opportunities",
     description: "Explore global scholarships, internships, fellowships, exchanges and youth programmes with clear application guidance.",
   },
 };
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="panel-mesh grain relative">
           <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 text-sm text-blue-100 md:grid-cols-4">
             <div className="md:col-span-2">
-              <Link href="/" className="text-xl font-extrabold text-white">Opportunity<span className="text-teal-300">Atlas</span></Link>
+              <Link href="/" className="text-xl font-extrabold text-white">Multi<span className="text-teal-300">Opportunities</span></Link>
               <p className="mt-3 max-w-md leading-relaxed">An independent directory of global education, career and youth opportunities. Details and dates can change — always confirm eligibility, costs and deadlines with the official organiser before applying.</p>
             </div>
             <div>
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
           </div>
-          <div className="relative z-10 border-t border-white/10 px-4 py-5 text-center text-xs text-blue-200">© {new Date().getFullYear()} OpportunityAtlas. Independent information directory; not an official programme provider.</div>
+          <div className="relative z-10 border-t border-white/10 px-4 py-5 text-center text-xs text-blue-200">© {new Date().getFullYear()} MultiOpportunities. Independent information directory; not an official programme provider.</div>
         </footer>
       </body>
     </html>
