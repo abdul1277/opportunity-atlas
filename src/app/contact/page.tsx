@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact & Corrections",
-  description: "Report an outdated opportunity, incorrect detail or website issue to OpportunityAtlas.",
+  description: "Report an outdated opportunity, incorrect detail or website issue to MultiOpportunities.",
 };
 
 export default function ContactPage() {
