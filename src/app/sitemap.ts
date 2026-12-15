@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getOpportunities } from "@/lib/db";
 
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://opportunity-atlas-hub.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://multiopportunities.vercel.app").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = await getOpportunities();
