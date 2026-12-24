@@ -47,6 +47,14 @@ export const categoryAccent: Record<string, string> = {
   Volunteering: "#15803d",
   Grant: "#4f46e5",
   Competition: "#c026d3",
+  "Jobs & Employment": "#2563eb",
+  Apprenticeship: "#0d9488",
+  "Training & Courses": "#7c3aed",
+  "Research Programs": "#0891b2",
+  "Startup & Entrepreneurship": "#ea580c",
+  "Awards & Prizes": "#ca8a04",
+  "Summer Schools": "#4f46e5",
+  "Mentorship Programs": "#db2777",
 };
 
 export const categoryBlurb: Record<string, string> = {
@@ -62,6 +70,14 @@ export const categoryBlurb: Record<string, string> = {
   Volunteering: "Funded international volunteering",
   Grant: "Project, startup and travel grants",
   Competition: "Hackathons, awards and contests",
+  "Jobs & Employment": "International, remote and sponsored jobs",
+  Apprenticeship: "Paid practical training and work experience",
+  "Training & Courses": "Free courses and funded skills programmes",
+  "Research Programs": "Research placements and assistantships",
+  "Startup & Entrepreneurship": "Incubators, accelerators and startup support",
+  "Awards & Prizes": "International awards, prizes and recognition",
+  "Summer Schools": "International summer and winter schools",
+  "Mentorship Programs": "Career guidance and expert mentorship",
 };
 
 export const CATEGORIES = Object.keys(categoryAccent);
