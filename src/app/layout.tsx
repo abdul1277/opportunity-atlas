@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
@@ -29,6 +30,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="bg-paper text-ink antialiased">
         <Navbar />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-E7EFH5HMR8" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag("js", new Date());
+            gtag("config", "G-E7EFH5HMR8");
+          `}
+        </Script>
         <main className="mx-auto w-full max-w-7xl px-4 pb-20 pt-24">{children}</main>
         <footer className="panel-mesh grain relative">
           <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 text-sm text-blue-100 md:grid-cols-4">
