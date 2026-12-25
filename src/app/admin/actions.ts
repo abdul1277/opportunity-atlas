@@ -49,7 +49,17 @@ export async function logout() {
 export async function importCatalog() {
   await requireAdmin();
   const db = requireAdminDb();
-  const { error } = await db.from("opportunities").upsert(seed.map(toRow), { onConflict: "slug" });
+
+  // Postgres cannot update the same conflict target twice in one INSERT.
+  // The built-in seed currently contains a repeated slug, so collapse the
+  // catalog to one row per slug before sending the upsert.
+  const uniqueRows = Array.from(
+    new Map(seed.map((item) => [item.slug, toRow(item)])).values()
+  );
+
+  const { error } = await db
+    .from("opportunities")
+    .upsert(uniqueRows, { onConflict: "slug" });
   if (error) redirect(`/admin?importError=${encodeURIComponent(error.message)}`);
   refresh();
   redirect("/admin");
